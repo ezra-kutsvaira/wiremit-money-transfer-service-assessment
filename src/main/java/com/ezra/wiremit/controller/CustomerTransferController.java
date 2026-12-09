@@ -1,6 +1,8 @@
 package com.ezra.wiremit.controller;
 
 import com.ezra.wiremit.dto.TransferResponse;
+import com.ezra.wiremit.dto.CustomerSummary;
+import com.ezra.wiremit.dto.RecipientSummary;
 import com.ezra.wiremit.enums.TransferStatus;
 import com.ezra.wiremit.service.TransferService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +21,16 @@ public class CustomerTransferController {
 
     public CustomerTransferController(TransferService transferService){
         this.transferService = transferService;
+    }
+
+    @GetMapping
+    public List<CustomerSummary> listCustomers() {
+        return transferService.listCustomers();
+    }
+
+    @GetMapping("/{id}/recipients")
+    public List<RecipientSummary> listRecipients(@PathVariable Long id) {
+        return transferService.listRecipients(id);
     }
 
     @GetMapping("/{id}/transfers")

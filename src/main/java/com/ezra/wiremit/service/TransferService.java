@@ -1,6 +1,8 @@
 package com.ezra.wiremit.service;
 import com.ezra.wiremit.dto.CreateTransferRequest;
 import com.ezra.wiremit.dto.TransferResponse;
+import com.ezra.wiremit.dto.CustomerSummary;
+import com.ezra.wiremit.dto.RecipientSummary;
 import com.ezra.wiremit.entity.Customer;
 import com.ezra.wiremit.entity.Recipient;
 import com.ezra.wiremit.entity.Transfer;
@@ -101,6 +103,20 @@ public class TransferService {
         );
 
         return transfers.stream().map(TransferResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<CustomerSummary> listCustomers() {
+        return customerRepository.findAll().stream().map(CustomerSummary::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<RecipientSummary> listRecipients(Long customerId) {
+        if (!customerRepository.existsById(customerId)) {
+            throw new CustomerNotFoundException(customerId);
+        }
+        return recipientRepository.findByCustomer_IdOrderByFullNameAsc(customerId)
+                .stream().map(RecipientSummary::from).toList();
     }
 
     private void validateAmount(BigDecimal amount) {
