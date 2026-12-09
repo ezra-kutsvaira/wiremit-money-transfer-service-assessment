@@ -16,6 +16,9 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+
+import java.math.BigDecimal;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -97,7 +100,7 @@ class TransferApiIntegrationTest {
                 .andExpect(jsonPath("$.total").value(103.00))
                 .andExpect(jsonPath("$.status").value("PENDING"));
 
-        assertDatabaseHasTransfer("PENDING", "100.00", "3.00", "103.00");
+        assertDatabaseHasTransfer("PENDING", new BigDecimal("100.00"), new BigDecimal("3.00"), new BigDecimal("103.00"));
     }
 
     @Test
@@ -231,12 +234,7 @@ class TransferApiIntegrationTest {
                 .read(response, "$.id")).longValue();
     }
 
-    private void assertDatabaseHasTransfer(
-            String expectedStatus,
-            String expectedAmount,
-            String expectedFee,
-            String expectedTotal
-    ) {
+    private void assertDatabaseHasTransfer(String expectedStatus, BigDecimal expectedAmount, BigDecimal expectedFee, BigDecimal expectedTotal) {
         org.junit.jupiter.api.Assertions.assertEquals(
                 1,
                 jdbcTemplate.queryForObject(
