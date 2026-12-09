@@ -1,6 +1,6 @@
 package com.ezra.wiremit.dto;
 
-//For both application and database state for GET /health 
-public record HealthResponse(String status, String database) {
+// Returned when the database connectivity check succeeds.
+public record HealthResponse(String status) {
 
 }

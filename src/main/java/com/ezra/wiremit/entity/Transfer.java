@@ -20,20 +20,7 @@ public class Transfer {
     private Customer customer;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumns({
-            @JoinColumn(
-                    name = "recipient_id",
-                    referencedColumnName = "id",
-                    nullable = false
-            ),
-            @JoinColumn(
-                    name = "customer_id",
-                    referencedColumnName = "customer_id",
-                    insertable = false,
-                    updatable = false,
-                    nullable = false
-            )
-    })
+    @JoinColumn(name = "recipient_id", nullable = false)
     private Recipient recipient;
 
     @Column(name = "amount", nullable = false, precision = 12, scale = 2)
@@ -45,7 +32,7 @@ public class Transfer {
     @Column(name = "total", nullable = false, precision = 12, scale = 2)
     private BigDecimal total;
 
-    /
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private TransferStatus status;
