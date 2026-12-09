@@ -4,7 +4,8 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
-
+@Entity
+@Table(name = "recipients")
 public class Recipient {
 
     @Id
