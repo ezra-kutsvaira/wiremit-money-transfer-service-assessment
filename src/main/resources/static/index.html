@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f35">
+  <title>Wiremit | Transfers</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">W</span><span>wiremit<span class="brand-dot">.</span></span></a><span class="secure-label"><span class="secure-dot"></span> Transfers workspace</span></header>
+  <main class="shell">
+    <section class="intro"><div><p class="eyebrow">PAYMENTS · USD</p><h1>Transfers</h1><p class="subtitle">Create a transfer and keep track of every payment in one place.</p></div><div class="intro-note"><span class="note-icon">↗</span><span>Simple, clear<br>money movement</span></div></section>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <section class="layout">
+      <article class="card create-card">
+        <div class="card-heading"><div><p class="eyebrow">NEW PAYMENT</p><h2>Create a transfer</h2></div><span class="step-badge">01</span></div>
+        <form id="transfer-form" novalidate>
+          <label for="customer">Customer</label><select id="customer" required><option value="">Loading customers…</option></select>
+          <label for="recipient">Saved recipient</label><select id="recipient" required disabled><option value="">Choose a customer first</option></select>
+          <label for="amount">Transfer amount</label><div class="amount-wrap"><span>USD</span><input id="amount" type="number" min="10" max="1000" step="0.01" placeholder="0.00" inputmode="decimal" required></div><p class="field-hint">Enter between $10.00 and $1,000.00</p>
+          <div class="estimate"><div><span>Estimated fee</span><strong id="fee-preview">$—</strong></div><div class="estimate-total"><span>Estimated total</span><strong id="total-preview">$—</strong></div><p>Final fee and total are confirmed by Wiremit when submitted.</p></div>
+          <button id="create-button" class="button primary" type="submit" disabled><span>Create transfer</span><span aria-hidden="true">→</span></button>
+        </form>
+      </article>
+      <article class="card history-card">
+        <div class="history-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Transfer history</h2></div><label class="filter-label" for="status-filter">Status<select id="status-filter"><option value="">All statuses</option><option>PENDING</option><option>PAID</option><option>FAILED</option><option>CANCELLED</option></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th>Recipient</th><th>Amount</th><th>Fee</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="transfer-rows"><tr><td colspan="6" class="empty">Choose a customer to see transfers.</td></tr></tbody></table></div>
+        <div id="history-loading" class="loading-line" hidden><span class="spinner"></span>Loading transfers…</div>
+        <div class="history-foot"><span id="transfer-count">—</span><span>All amounts in USD</span></div>
+      </article>
+    </section>
+    <footer>Wiremit <span>·</span> Secure transfers, made simple</footer>
+  </main>
+</body>
+</html>

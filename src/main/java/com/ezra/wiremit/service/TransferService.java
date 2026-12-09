@@ -85,8 +85,7 @@ public class TransferService {
                 .orElseThrow(() -> new TransferNotFoundException(id));
 
         throw new InvalidTransferStateException(
-                "Transfer " + id + " cannot be cancelled because its status is "
-                        + existing.getStatus()
+                "Transfer " + id + " cannot be cancelled because its status is " + existing.getStatus()
         );
     }
 
