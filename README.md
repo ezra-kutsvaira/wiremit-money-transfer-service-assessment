@@ -187,3 +187,51 @@ docker compose -p wiremit-demo down --volumes
 ## What I would improve next
 
 I would add a search box to the transfer history so customers can find a transfer by recipient name or transfer ID. The search would filter the transfers already loaded on the page.
+
+## Engineering Focus
+
+My primary area of focus throughout this assessment was **Backend Engineering**, as it aligns with my technical strengths, experience, and long-term career aspirations as a Backend Engineer.
+
+Given the nature of Wiremit's operations, where financial services involve the movement of real money, I prioritised correctness, reliability, data integrity, and maintainability throughout the implementation.
+
+Particular emphasis was placed on:
+
+- **API Design:** Developing clean and structured RESTful endpoints with appropriate HTTP status codes.
+- **Business Logic:** Implementing accurate fee calculations using `BigDecimal` to avoid floating-point precision issues in financial transactions.
+- **Data Integrity:** Enforcing database constraints, referential integrity, and customer-recipient relationships.
+- **Validation:** Preventing invalid transfer requests and enforcing business rules at the application and database levels.
+- **Transaction Management:** Ensuring consistent and reliable database operations.
+- **Exception Handling:** Providing meaningful and consistent error responses.
+- **Testing:** Implementing unit and integration tests to verify business logic, API behaviour, and database interactions.
+- **Concurrency Considerations:** Preventing invalid transfer state transitions through conditional database updates.
+- **Maintainability:** Applying separation of concerns through a layered architecture consisting of controllers, services, repositories, domain entities, and DTOs.
+
+Although backend engineering was my primary focus, I also incorporated database reporting, containerisation, continuous integration, and a lightweight web interface to demonstrate an understanding of the broader software development lifecycle.
+
+My objective was to deliver a functional, reliable, and maintainable solution rather than introduce unnecessary architectural complexity beyond the scope of the assessment.
+## Sample Data and Database Reproducibility
+
+The repository intentionally includes synthetic sample data in `db/sample-data.sql` to support reproducibility, functional verification, and ease of assessment.
+
+The sample dataset allows reviewers to initialise the database with predefined customers, recipients, and transfers without having to manually create records before evaluating the application.
+
+The dataset is intended to support:
+
+- Verification of database relationships and constraints.
+- Evaluation of the SQL reporting queries.
+- Testing of transfer retrieval and status filtering.
+- Verification of transfer cancellation behaviour.
+- Demonstration of different transfer statuses and transaction dates.
+- Manual functional testing through the REST API and web interface.
+
+All sample records are fictional and are provided exclusively for development, testing, and demonstration purposes. No real customer data, production credentials, or sensitive financial information is included.
+
+The database scripts are organised as follows:
+
+| File | Purpose |
+|---|---|
+| `db/schema.sql` | Defines the database structure, relationships, and integrity constraints. |
+| `db/sample-data.sql` | Populates the database with synthetic demonstration data. |
+| `db/queries.sql` | Contains the required SQL reporting and analytical queries. |
+
+Including these scripts in version control ensures transparency and allows reviewers to reproduce the database environment consistently.
