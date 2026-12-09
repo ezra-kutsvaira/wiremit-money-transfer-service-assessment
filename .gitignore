@@ -2,6 +2,12 @@
 .env
 .env.*
 !.env.example
+secrets/
+credentials.*
+*.credential
+*.credentials
+*.secret
+*.secrets
 
 # Maven build output
 target/

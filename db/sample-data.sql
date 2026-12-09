@@ -3,11 +3,11 @@ INSERT INTO customers (id, full_name, email, created_at) VALUES
      (2, 'Tawanda Moyo', 'tawanda.moyo@example.test', CURRENT_TIMESTAMP - INTERVAL '1 year'),
      (3, 'Rudo Chikowore', 'rudo.chikowore@example.test', CURRENT_TIMESTAMP - INTERVAL '6 months');
 
-INSERT INTO recipients (id, customer_id, full_name, created_at) VALUES
-    (1, 1, 'Kuda Dube', CURRENT_TIMESTAMP - INTERVAL '1 year'),
-    (2, 1, 'Nyasha Mlambo', CURRENT_TIMESTAMP - INTERVAL '10 months'),
-    (3, 2, 'Tariro Sibanda', CURRENT_TIMESTAMP - INTERVAL '8 months'),
-    (4, 2, 'Farai Zhou', CURRENT_TIMESTAMP - INTERVAL '5 months');
+INSERT INTO recipients (id, customer_id, full_name, email, created_at) VALUES
+    (1, 1, 'Kuda Dube', 'kuda.dube@example.test', CURRENT_TIMESTAMP - INTERVAL '1 year'),
+    (2, 1, 'Nyasha Mlambo', 'nyasha.mlambo@example.test', CURRENT_TIMESTAMP - INTERVAL '10 months'),
+    (3, 2, 'Tariro Sibanda', 'tariro.sibanda@example.test', CURRENT_TIMESTAMP - INTERVAL '8 months'),
+    (4, 2, 'Farai Zhou', 'farai.zhou@example.test', CURRENT_TIMESTAMP - INTERVAL '5 months');
 
 -- Dates are relative to execution time so the pending query and monthly
 -- aggregation return useful samples results whenever the seed is run.
